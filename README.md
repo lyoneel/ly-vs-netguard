@@ -68,37 +68,6 @@ The native player whitelist stays on. This mod never edits `playerswhitelisted.j
 If country lists are set and GeoIP cannot resolve a WAN address, allow-mode refuses that
 address and `deny_countries` does not refuse it.
 
-## Architecture
-
-`NetGuardPolicy` is the game-free refuse decision. Harmony patches and the command surface
-call it. They do not reimplement the order.
-
-Three Harmony patches attach at start:
-
-| Patch | Target | When it runs |
-|---|---|---|
-| `AcceptPatch` | `TcpNetConnection.StartReceiving` | Hard blocks at TCP accept |
-| `IdentificationPatch` | `ServerMain.HandlePlayerIdentification` | Whitelist pass, then allow-mode misses |
-| `BadPacketPatch` | `TcpNetConnection.DisconnectForBadPacket` | Record the IP after a bad-packet kick |
-
-`NetGuardSystem` loads config, GeoIP, and the blacklist, then hands them to
-`NetGuardRuntime`. Until that load runs, the patches admit every connection. Dispose
-unpatches, so removing the mod returns stock accept behaviour.
-
-The other production files each own one job:
-
-| File | Job |
-|---|---|
-| `NetGuardConfig.cs` | Config keys, defaults, and clamp on load |
-| `CidrSet.cs` | IPv4 and IPv6 range matching |
-| `IpAddressKey.cs` | Address normalisation |
-| `WhitelistPass.cs` | Current native whitelist match at identification |
-| `BlacklistStore.cs` | Persistent remembered blocks |
-| `GeoIpLookup.cs` | Country lookup from the MaxMind database |
-| `GeoIpDownloader.cs` | Optional GeoLite2-Country download |
-| `BlockAnnounce.cs` | Once-per-IP chat and console line |
-| `NetGuardCommand.cs` | Chat and console command surface |
-
 ## Defaults
 
 First boot writes `mode` `allow`. Loopback and RFC1918 LAN addresses stay reachable. Those
@@ -147,6 +116,37 @@ the unresolved-WAN rule above applies.
 Dedicated servers open sockets before mods load. A short window exists before Harmony
 attaches. Until `NetGuardRuntime` loads, the patches admit every connection. A host
 firewall remains a follow-up for that window.
+
+## Architecture
+
+`NetGuardPolicy` is the game-free refuse decision. Harmony patches and the command surface
+call it. They do not reimplement the order.
+
+Three Harmony patches attach at start:
+
+| Patch | Target | When it runs |
+|---|---|---|
+| `AcceptPatch` | `TcpNetConnection.StartReceiving` | Hard blocks at TCP accept |
+| `IdentificationPatch` | `ServerMain.HandlePlayerIdentification` | Whitelist pass, then allow-mode misses |
+| `BadPacketPatch` | `TcpNetConnection.DisconnectForBadPacket` | Record the IP after a bad-packet kick |
+
+`NetGuardSystem` loads config, GeoIP, and the blacklist, then hands them to
+`NetGuardRuntime`. Until that load runs, the patches admit every connection. Dispose
+unpatches, so removing the mod returns stock accept behaviour.
+
+The other production files each own one job:
+
+| File | Job |
+|---|---|
+| `NetGuardConfig.cs` | Config keys, defaults, and clamp on load |
+| `CidrSet.cs` | IPv4 and IPv6 range matching |
+| `IpAddressKey.cs` | Address normalisation |
+| `WhitelistPass.cs` | Current native whitelist match at identification |
+| `BlacklistStore.cs` | Persistent remembered blocks |
+| `GeoIpLookup.cs` | Country lookup from the MaxMind database |
+| `GeoIpDownloader.cs` | Optional GeoLite2-Country download |
+| `BlockAnnounce.cs` | Once-per-IP chat and console line |
+| `NetGuardCommand.cs` | Chat and console command surface |
 
 ## Quick start
 
