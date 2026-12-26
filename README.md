@@ -17,7 +17,7 @@ earlier. When a computer tries to open a connection, the mod looks at the IP add
 Hard blocks drop on the spot. An address that is simply not on the allow lists waits until
 login, so a player already on the whitelist can still get in.
 
-Version 0.1.1 is a server-only code mod for Vintage Story 1.22.7. The mod id is
+Version 0.1.2 is a server-only code mod for Vintage Story 1.22.7. The mod id is
 `lynetguard`. Clients do not need it. Install it on the dedicated server only.
 
 ## Features
@@ -143,7 +143,7 @@ To build from source:
 git clone https://gitlab.com/lyoneel/ly-vs-netguard.git
 cd ly-vs-netguard
 export VINTAGE_STORY=/path/to/vintagestory      # the game install, for the assembly references
-make build                                     # Releases/lynetguard and Releases/lynetguard_0.1.1.zip
+make build                                     # Releases/lynetguard and Releases/lynetguard_0.1.2.zip
 make test                                      # the net guard checks: no game, no network
 make link MODS_DIR=/path/to/dataPath/Mods DATA_PATH=/path/to/dataPath
 ```

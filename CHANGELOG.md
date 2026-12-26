@@ -8,11 +8,18 @@ The version lives in `lynetguard/modinfo.json`.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-26
+
+Patch release. Play and server behaviour are the same as 0.1.1. This version
+publishes the downloadable zip from a `v0.1.2` tag.
+
 ### Added
 
 - CI on GitLab and GitHub that tests the current tree and builds the mod zip.
   Shared scripts live in `ci/`. Each forge has its own thin wrapper. The job
   downloads the official Vintage Story 1.22.7 dedicated-server tarball.
+- Tag releases. A `v` tag that matches `lynetguard/modinfo.json` publishes the
+  versioned zip on GitLab and GitHub.
 
 ## [0.1.1] - 2026-12-26
 

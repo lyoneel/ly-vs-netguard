@@ -3,6 +3,11 @@
 Player-facing release text. Every setting and its cost lives in `docs/usage.md`.
 This is the first public release. Earlier private builds are not published.
 
+## 0.1.2
+
+This patch publishes the downloadable zip. Play and server behaviour are the
+same as 0.1.1.
+
 ## 0.1.1
 
 First public release. Built for Vintage Story 1.22.7.

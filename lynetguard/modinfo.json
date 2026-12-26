@@ -4,7 +4,7 @@
   "name": "Ly's Net Guard",
   "authors": ["LyoneeL"],
   "description": "Server-side filter that refuses blocked IP addresses, lets a current whitelist player through, and records an IP after an invalid packet disconnect.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "side": "server",
   "requiredOnClient": false,
   "requiredOnServer": true,

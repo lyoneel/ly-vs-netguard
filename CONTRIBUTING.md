@@ -56,7 +56,7 @@ make build
 ```
 
 `make test` needs `VINTAGE_STORY` for the game assembly references. It does not start
-the game. `make build` writes `Releases/lynetguard` and `Releases/lynetguard_0.1.1.zip`.
+the game. `make build` writes `Releases/lynetguard` and `Releases/lynetguard_0.1.2.zip`.
 `make help` lists every target. `make link` and `make test-server` also need `MODS_DIR`
 and `DATA_PATH` for a local dedicated server. `make clean` removes `bin`, `obj`, and
 `Releases`. Those generated folders stay out of git.
