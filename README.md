@@ -169,7 +169,7 @@ and the matching debug files. Game assemblies stay on the server install.
 
 ## Dependencies
 
-Build and test need a Vintage Story 1.22.7 install at `VINTAGE_STORY`, plus the .NET 10 SDK.
+Build and test need Vintage Story 1.22.7 at `VINTAGE_STORY` and the .NET 10 SDK. CI downloads the official server tarball.
 
 | Dependency | Where it comes from | Role |
 |---|---|---|
