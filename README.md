@@ -38,6 +38,23 @@ Version 0.1.2 is a server-only code mod for Vintage Story 1.22.7. The mod id is
    announcements on.
 6. Chat read-back. Anyone who can chat can look with `/netguard status`.
 
+## Install on the server
+
+Ly's Net Guard goes on the dedicated server only. Players do not install it. Keep the
+native player whitelist on.
+
+1. Open the latest release and download the attached zip. The file name looks like
+   `lynetguard_<version>.zip`.
+   - GitLab: https://gitlab.com/lyoneel/ly-vs-netguard/-/releases/permalink/latest
+   - GitHub: https://github.com/lyoneel/ly-vs-netguard/releases/latest
+2. Copy that zip into the server `Mods` folder, beside `serverconfig.json`. Leave the
+   zip packed.
+3. Restart the server. The first boot writes `<dataPath>/ModConfig/lynetguard.json`
+   with `mode` `allow`.
+
+On GitLab, take the release asset named `lynetguard_<version>.zip`. The source-code
+archives on that page are the repository, and the server cannot load them as a mod.
+
 ## How the check runs
 
 Blacklist hits, deny ranges, and deny countries drop at accept time. Allow-mode misses wait
