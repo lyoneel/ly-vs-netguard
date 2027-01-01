@@ -9,6 +9,14 @@ build, test, and official-template updates are described here.
 2. The mod id, project folder, assembly, Cake ProjectName, Makefile MOD_ID, and
    `lynetguard.sln` are `lynetguard`.
 
+## Version
+
+When this repository is updated, bump `version` in `lynetguard/modinfo.json` by at
+least the minor number and reset the patch number to 0. `0.1.2` becomes `0.2.0`.
+A major bump is allowed for a major release. A patch-only bump does not satisfy
+this rule. Put the new version first in `docs/release-notes.md`. The release zip
+name follows the new version.
+
 ## Build and verify
 
 1. `make test` first: the game-free harness in `tests/NetGuardTest` compiles the Phase 3
